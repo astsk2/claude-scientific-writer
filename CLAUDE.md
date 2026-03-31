@@ -381,6 +381,41 @@ Request: "Create a NeurIPS paper on attention mechanisms"
 9. Comprehensive peer review
 10. Deliver with SUMMARY.md
 
+## Project Structure
+
+Every new project MUST be organized using the following structure:
+
+```
+project_name/
+├── config/           # DB connections, API keys (config.yaml)
+├── data/
+│   ├── raw/          # Source data — never modify
+│   └── processed/    # Output of ETL pipeline
+├── docs/             # Architecture notes, onboarding
+├── etl/              # Extract → Transform → Load
+│   ├── extract/      # extract_data.py
+│   ├── transform/    # transform_data.py
+│   └── load/         # load_data.py
+├── pipelines/        # Orchestration — pipeline_N.py composes ETL steps
+├── src/
+│   ├── data/         # data_preprocessing.py
+│   ├── utils/        # logger.py and helpers
+│   └── validation/   # data_validation.py — QA checks
+├── tests/            # Mirror src/ structure
+│   ├── test_etl.py
+│   └── test_data_preprocessing.py
+├── CLAUDE.md         # ← this file
+├── .gitignore
+├── environment.yml   # Conda dependencies
+└── README.md
+```
+
+### Conventions
+- All ETL modules expose a single `run()` function
+- `src/` contains reusable logic; `etl/` calls it
+- Tests in `tests/` mirror the module they test
+- Never commit files from `data/raw/` — add to `.gitignore`
+
 ## Key Principles
 
 - **Use Parallel for ALL web searches** - `parallel_web.py search/extract/research` replaces WebSearch; WebSearch is last-resort fallback only
